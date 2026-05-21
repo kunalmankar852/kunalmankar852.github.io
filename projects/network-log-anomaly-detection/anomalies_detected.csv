@@ -1,0 +1,2 @@
+timestamp,source_ip,destination_ip,protocol,length,info,z_score,severity
+2023-10-01 10:00:03,10.0.0.5,192.168.1.1,TCP,15000,Data exfiltration attempt?,2.4748500043508037,MEDIUM

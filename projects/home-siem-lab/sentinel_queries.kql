@@ -1,0 +1,13 @@
+// Detect Brute Force attempts on Windows machines
+SecurityEvent
+| where EventID == 4625 // Failed Logon
+| summarize count() by TargetAccount, IpAddress, bin(TimeGenerated, 5m)
+| where count_ > 10
+| project TimeGenerated, TargetAccount, IpAddress, AttemptCount = count_
+
+// Detect suspicious PowerShell execution
+SecurityEvent
+| where EventID == 4688
+| where ProcessName has "powershell.exe"
+| where CommandLine has_any ("-ExecutionPolicy Bypass", "WebClient", "DownloadString", "IEX")
+| project TimeGenerated, Computer, Account, CommandLine

@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fl-node
+  labels:
+    app: ids-iot
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ids-iot
+  template:
+    metadata:
+      labels:
+        app: ids-iot
+    spec:
+      containers:
+      - name: fl-node-container
+        image: fl-ids-iot:latest
+        env:
+        - name: NODE_TYPE
+          value: "CLIENT"
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fl-aggregator
+spec:
+  selector:
+    app: ids-iot
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
